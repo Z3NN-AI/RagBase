@@ -5,7 +5,7 @@ Expected files in ./datos (not in git):
   fichas_idiomas.sqlite, fichas_idiomas_v03.sqlite  table t(nombre, idioma, larga, larga_ok, ...)  -> concepts
   fijas.sqlite                                      table ficha(nombre, tipo, respuesta, estado)    -> authors, books
 Adapt fichas() to your own data. Each card is stored as "Ficha de finanzas (<tipo>): <nombre>\n\n<texto>",
-which is the header the MEMbase app uses to show the card name. Safe to re-run: skips titles that already exist.
+which is the header the MemBase app uses to show the card name. Safe to re-run: skips titles that already exist.
 Usage: python3 scripts/cargar_fichas.py [--dry-run]
 """
 import json, sqlite3, sys, urllib.request

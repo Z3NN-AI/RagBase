@@ -9,7 +9,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 EN = {
-    # MEMbase
+    # MemBase
     "Busca en la agent memory: fichas de finanzas y lo que guarden los agentes.": "Searches the agent memory: knowledge cards and whatever your agents saved.",
     "Buscar": "Search",
     "Concepto, autor o libro (ej. margen de seguridad)": "Concept, author or book (e.g. margin of safety)",
@@ -25,7 +25,7 @@ EN = {
     "Sin resultados.": "No results.",
     "También hay fichas de: %@.": "There are also cards on: %@.",
     "agentmemory no responde en %@.": "agentmemory is not responding at %@.",
-    # RAGbase
+    # RagBase
     "Ajustes": "Settings",
     # bienvenida (las dos apps)
     "Bienvenido a %@": "Welcome to %@",
@@ -131,7 +131,7 @@ def cobertura(cat):
 
 def main():
     claves = {}
-    for f in glob.glob(str(RAIZ / "build/Build/Intermediates.noindex/*/Release/*/Objects-normal/arm64/*.stringsdata")):
+    for f in glob.glob(str(RAIZ / "build/Build/Intermediates.noindex/*/Release/*/Objects-normal/*/*.stringsdata")):
         target = Path(f).parts[-4].removesuffix(".build")
         for tabla, items in json.load(open(f))["tables"].items():
             claves.setdefault((target, tabla), set()).update(i["key"] for i in items)
@@ -140,7 +140,7 @@ def main():
     faltan = sorted({k for (_, t), ks in claves.items() if t == "Localizable" for k in ks if k not in EN and k not in NO_TRADUCIR})
     if faltan:
         sys.exit("Faltan traducciones:\n" + "\n".join(faltan))
-    for target, carpeta in (("MEMbase", "MEMbase"), ("RAGbase", "RAGbase")):
+    for target, carpeta in (("MemBase", "MemBase"), ("RagBase", "RagBase")):
         loc = claves.get((target, "Localizable"), set())
         ruta = RAIZ / carpeta / "Localizable.xcstrings"
         cat = catalogo(ruta, loc, EN)
@@ -148,7 +148,7 @@ def main():
         frases = claves.get((target, "AppShortcuts"), set()) | set(FRASES)
         ruta = RAIZ / carpeta / "AppShortcuts.xcstrings"
         ruta.write_text(json.dumps(catalogo(ruta, frases, FRASES), ensure_ascii=False, indent=2))
-        if target == "RAGbase":
+        if target == "RagBase":
             ruta = RAIZ / carpeta / "InfoPlist.xcstrings"
             viejo = json.loads(ruta.read_text())["strings"] if ruta.exists() else {}
             for k, (es, en) in INFOPLIST.items():

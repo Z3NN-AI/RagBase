@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct RAGbaseApp: App {
+struct RagBaseApp: App {
     @AppStorage("servidor") private var servidor = Archivo.servidorPorDefecto
 
     var body: some Scene {

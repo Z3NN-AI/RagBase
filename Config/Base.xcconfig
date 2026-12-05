@@ -1,8 +1,8 @@
 // Ajustes comunes / Shared settings. Tus valores van en Config/Local.xcconfig (no se sube a git).
 // Nombre de cada app = la palabra con la que Siri la reconoce. Pon una que tu Siri entienda en tu idioma.
 // App name = the word Siri uses to find it. Pick one your Siri understands in your language.
-RAG_APP_NAME = RAGbase
-MEM_APP_NAME = MEMbase
+RAG_APP_NAME = RagBase
+MEM_APP_NAME = MemBase
 RAG_BUNDLE_ID = com.example.ragbase
 MEM_BUNDLE_ID = com.example.membase
 // Servidor RAG por defecto / Default RAG server ("//" abre un comentario en .xcconfig: de ahí el $()).

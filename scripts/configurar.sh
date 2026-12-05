@@ -20,7 +20,7 @@ ascii() { echo -n $1 | iconv -f UTF-8 -t ASCII//TRANSLIT 2>/dev/null | tr -cd 'A
 
 cat <<'EOF'
 
-  RAGbase + MEMbase
+  RagBase + MemBase
   ─────────────────
   Siri reconoce cada app por su nombre. Como cada idioma suena distinto y no hay una palabra
   que se pronuncie igual en todos, cada persona elige la suya.
@@ -34,7 +34,7 @@ EOF
 
 for c in xcodegen xcodebuild; do command -v $c >/dev/null || { echo "Falta / Missing: $c  (brew install xcodegen; Xcode)"; exit 1; }; done
 
-viejo_rag=$(actual RAG_APP_NAME RAGbase); viejo_mem=$(actual MEM_APP_NAME MEMbase)
+viejo_rag=$(actual RAG_APP_NAME RagBase); viejo_mem=$(actual MEM_APP_NAME MemBase)
 while true; do rag=$(pregunta "Palabra para el RAG / Word for the RAG app" $viejo_rag); nombre_valido $rag && break; echo "  Una palabra: letras y números, empezando por letra / One word: letters and digits"; done
 while true; do mem=$(pregunta "Palabra para la memoria de agentes / Word for the agent memory app" $viejo_mem); nombre_valido $mem && break; echo "  Una palabra: letras y números, empezando por letra / One word: letters and digits"; done
 equipo=$(pregunta "Team ID (Xcode → Ajustes/Settings → Cuentas/Accounts)" "$(actual DEVELOPMENT_TEAM YOUR_TEAM_ID)")
@@ -55,9 +55,9 @@ EOF
 echo "\nGuardado / Saved: $LOCAL"
 
 xcodegen generate -q
-for esquema in RAGbase MEMbase; do
+for esquema in RagBase MemBase; do
   echo "Compilando / Building $esquema…"
-  xcodebuild -project RAGbase.xcodeproj -scheme $esquema -configuration Release -destination 'generic/platform=macOS' \
+  xcodebuild -project RagBase.xcodeproj -scheme $esquema -configuration Release -destination 'generic/platform=macOS' \
     -derivedDataPath build -allowProvisioningUpdates build -quiet
 done
 

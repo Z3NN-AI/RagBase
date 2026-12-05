@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct MEMbaseApp: App {
+struct MemBaseApp: App {
     var body: some Scene {
         WindowGroup {
             VStack(spacing: 0) {

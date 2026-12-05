@@ -2,8 +2,8 @@
 // Team ID: Xcode → Ajustes → Cuentas / Settings → Accounts
 DEVELOPMENT_TEAM = YOUR_TEAM_ID
 // Tu palabra para Siri (pruébala dictando en Notas) / Your word for Siri (test it by dictating in Notes)
-RAG_APP_NAME = RAGbase
-MEM_APP_NAME = MEMbase
+RAG_APP_NAME = RagBase
+MEM_APP_NAME = MemBase
 RAG_BUNDLE_ID = com.yourname.ragbase
 MEM_BUNDLE_ID = com.yourname.membase
 // Dirección de tu servidor RAG / Your RAG server address

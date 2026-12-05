@@ -1,4 +1,4 @@
-# RAGbase — your own RAG and agent memory, for Siri (macOS)
+# RagBase — your own RAG and agent memory, for Siri (macOS)
 
 **Ask Siri about your own documents — and get answers built from them.**
 
@@ -8,18 +8,18 @@ Two small SwiftUI apps for the Mac, made for **Siri**, **oMLX** and **Nativ**:
 
 | App (default name) | Searches | Ask Siri |
 |---|---|---|
-| **RAGbase** | your RAG server (books, notes, PDFs… whatever you indexed) | *"Search free cash flow in RAGbase"* |
-| **MEMbase** | [agentmemory](https://github.com/rohitg00/agentmemory) (the memory your agents share) | *"Search EBITDA in MEMbase"* |
+| **RagBase** | your RAG server (books, notes, PDFs… whatever you indexed) | *"Search free cash flow in RagBase"* |
+| **MemBase** | [agentmemory](https://github.com/rohitg00/agentmemory) (the memory your agents share) | *"Search EBITDA in MemBase"* |
 
 - **With Siri**, the app retrieves and **Siri reads** the passages and writes the answer.
-- **With oMLX or Nativ** (RAGbase's *Ask* tab), **you choose the model** and the method.
+- **With oMLX or Nativ** (RagBase's *Ask* tab), **you choose the model** and the method.
 
-> *"Search free cash flow in RAGbase"*
+> *"Search free cash flow in RagBase"*
 > → *"Free cash flow (FCF) is the cash a company generates after covering operating expenses, taxes and the investments it needs, available to pay shareholders and creditors. A high value means more financial flexibility, although growing companies can have it negative…"*
 
 ## Your word for Siri
 
-Siri finds each app **by its name**, so the name is the word you say: *"Search … in &lt;name&gt;"*. Given how differently each person's language sounds, the author decided that **everyone picks their own name** for Siri to recognize, since the author doesn't know an international word that sounds the same in every language. *RAGbase* and *MEMbase* are just the defaults.
+Siri finds each app **by its name**, so the name is the word you say: *"Search … in &lt;name&gt;"*. Given how differently each person's language sounds, the author decided that **everyone picks their own name** for Siri to recognize, since the author doesn't know an international word that sounds the same in every language. *RagBase* and *MemBase* are just the defaults.
 
 `scripts/configurar.sh` asks for your words, then builds and installs both apps. Before choosing, open **Notes** and dictate *"search free cash flow in &lt;your word&gt;"*: if it comes out right the first time, Siri will understand it too. One word, no spaces, accents allowed. Avoid acronyms (dictation struggles with them: "RAG" came out as "raj") and two words glued together ("BrainBase" came out as "Brain, Bass"). To change it later, run the script again. The first time you open each app, a welcome screen reminds you of its name and how to ask Siri (the **?** button shows it again).
 
@@ -27,14 +27,14 @@ Siri finds each app **by its name**, so the name is the word you say: *"Search �
 
 If you ask Siri whether it can use your own RAG, it says no. It can — through **App Intents**. Siri has no setting to plug in a knowledge base, but it does use an app's in-app search. So the app does the **retrieval** and Siri does the **generation**:
 
-1. **An in-app search intent** (`@AppIntent(schema: .system.search)` + `ShowInAppSearchResultsIntent`). Siri passes your words, the app returns a short text with the best passages and their sources, and Siri answers from it. See [`RAGbase/Siri.swift`](RAGbase/Siri.swift).
+1. **An in-app search intent** (`@AppIntent(schema: .system.search)` + `ShowInAppSearchResultsIntent`). Siri passes your words, the app returns a short text with the best passages and their sources, and Siri answers from it. See [`RagBase/Siri.swift`](RagBase/Siri.swift).
 2. **Keep it short.** Siri's context is small: 3 passages of ~450 characters, each with its source, work well. Even small models answer well with that much.
-3. **Spotlight-indexed entities** (`IndexedEntity`), so Siri can also find the cards without naming the app ([`MEMbase/Siri.swift`](MEMbase/Siri.swift)).
+3. **Spotlight-indexed entities** (`IndexedEntity`), so Siri can also find the cards without naming the app ([`MemBase/Siri.swift`](MemBase/Siri.swift)).
 4. **A name Siri can hear** — see above.
 
 The same approach was found while building [siri-portfolio](https://github.com/Z3NN-AI/siri-portfolio).
 
-## RAGbase — bridge to your RAG server
+## RagBase — bridge to your RAG server
 
 - **Siri / Shortcuts**: in-app search and an *"Ask the RAG archive"* action. Hybrid search first (vectors + keywords); if the embedding model doesn't answer in time, keywords only (BM25), so Siri always gets something.
 - **Search tab**: the same passages Siri receives.
@@ -62,14 +62,14 @@ Mixing unrelated topics in one index makes retrieval worse and makes the model m
 - **Collections** — one per topic (e.g. *Finance books*, *Aquarium notes*). In the Ask tab you choose which collections the model reads; with none selected it reads all.
 - **Categories** inside a collection (e.g. *Glossary*, *Manual*, *Diseases*), also selectable in the Ask tab.
 - **KAG** (knowledge graph + RAG) only makes sense for collections with structured facts (ranges, tables). Build the graph per domain and use the KAG method only there; use RAG or CAG for books.
-- **Separate indexes** — for fully separate knowledge, run one server (or one database) per topic on a different port and point an app at each. Siri chooses the app by its name, so a copy of the `RAGbase` target in `project.yml` with its own name, bundle ID and server gives you one Siri "archive" per topic.
-- Let the system say **"I don't have that"**: a minimum similarity in the Ask tab, and a relevance check in MEMbase, beat a confident wrong answer.
+- **Separate indexes** — for fully separate knowledge, run one server (or one database) per topic on a different port and point an app at each. Siri chooses the app by its name, so a copy of the `RagBase` target in `project.yml` with its own name, bundle ID and server gives you one Siri "archive" per topic.
+- Let the system say **"I don't have that"**: a minimum similarity in the Ask tab, and a relevance check in MemBase, beat a confident wrong answer.
 
-## MEMbase — agent memory
+## MemBase — agent memory
 
 Reads [agentmemory](https://github.com/rohitg00/agentmemory)'s REST API (`GET /agentmemory/memories`, `POST /agentmemory/search` on `127.0.0.1:3111`), the same memory your agents use through MCP.
 
-- agentmemory's keyword search is tuned for English. MEMbase compensates: it first matches the card name exactly (so a question about *P/E* finds *P/E*, not *performance*), then searches without stopwords (Spanish and English), and says *"I have nothing about that"* when nothing matches.
+- agentmemory's keyword search is tuned for English. MemBase compensates: it first matches the card name exactly (so a question about *P/E* finds *P/E*, not *performance*), then searches without stopwords (Spanish and English), and says *"I have nothing about that"* when nothing matches.
 - [`scripts/cargar_fichas.py`](scripts/cargar_fichas.py) is an example of loading your own verified cards from SQLite.
 
 > **⚠️ agentmemory gotcha:** if you start it with a launchd `.plist`, add a `WorkingDirectory` (e.g. `~/.agentmemory`). Without it the engine runs in `/`, can't write `./data`, and **keeps everything in RAM only** — every memory is lost at the next reboot, silently.
@@ -82,7 +82,7 @@ Requirements: a Mac with Xcode and [XcodeGen](https://github.com/yonaskolb/Xcode
 ./scripts/configurar.sh     # your words for Siri, Team ID, RAG server → builds and installs both apps
 ```
 
-It writes `Config/Local.xcconfig` (not in git; see `Config/Local.xcconfig.example`), so you can also edit that file and build from Xcode (`xcodegen generate && open RAGbase.xcodeproj`). Apps must be in `/Applications` for Siri to find them. The first time RAGbase talks to a server on your network, macOS asks for **Local Network** permission: allow it.
+It writes `Config/Local.xcconfig` (not in git; see `Config/Local.xcconfig.example`), so you can also edit that file and build from Xcode (`xcodegen generate && open RagBase.xcodeproj`). Apps must be in `/Applications` for Siri to find them. The first time RagBase talks to a server on your network, macOS asks for **Local Network** permission: allow it.
 
 Icons: `python3 scripts/hacer_iconos.py` crops `icono_MCP.tiff` / `icono_RAG.tiff`.
 
@@ -90,7 +90,7 @@ Icons: `python3 scripts/hacer_iconos.py` crops `icono_MCP.tiff` / `icono_RAG.tif
 
 Spanish and English included. Both apps have a **Language** picker at the bottom of the window (*System default* or any language the app ships); press *Reopen to apply*.
 
-**Add your language** (Polish, German…): open the project in Xcode, select `MEMbase/Localizable.xcstrings` (and `AppShortcuts.xcstrings`, plus `RAGbase/Localizable.xcstrings`, `AppShortcuts.xcstrings` and `InfoPlist.xcstrings`), press **+** at the bottom of the language list, choose the language and translate. It appears in the picker automatically. Translate every string: a missing one falls back to Spanish.
+**Add your language** (Polish, German…): open the project in Xcode, select `MemBase/Localizable.xcstrings` (and `AppShortcuts.xcstrings`, plus `RagBase/Localizable.xcstrings`, `AppShortcuts.xcstrings` and `InfoPlist.xcstrings`), press **+** at the bottom of the language list, choose the language and translate. It appears in the picker automatically. Translate every string: a missing one falls back to Spanish.
 
 If you add UI text: build both apps, add the English text to `EN` in `scripts/traducciones.py` and run `python3 scripts/traducciones.py`. It updates the catalogs, **keeps the other languages** and shows how much each one has translated.
 

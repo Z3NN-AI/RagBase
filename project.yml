@@ -1,4 +1,4 @@
-name: RAGbase
+name: RagBase
 options:
   bundleIdPrefix: com.example
   developmentLanguage: es
@@ -20,17 +20,17 @@ settings:
     ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
 targets:
   # El nombre que ve Siri sale de RAG_APP_NAME / MEM_APP_NAME (Config/*.xcconfig): cada uno pone el suyo.
-  RAGbase:
+  RagBase:
     type: application
     platform: macOS
-    sources: [RAGbase, Common]
+    sources: [RagBase, Common]
     entitlements:
       path: Config/App.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.network.client: true
     info:
-      path: Config/RAGbase-Info.plist
+      path: Config/RagBase-Info.plist
       properties:
         CFBundleDisplayName: $(RAG_APP_NAME)
         LSApplicationCategoryType: public.app-category.productivity
@@ -41,17 +41,17 @@ targets:
       base:
         PRODUCT_NAME: $(RAG_APP_NAME)
         PRODUCT_BUNDLE_IDENTIFIER: $(RAG_BUNDLE_ID)
-  MEMbase:
+  MemBase:
     type: application
     platform: macOS
-    sources: [MEMbase, Common]
+    sources: [MemBase, Common]
     entitlements:
       path: Config/App.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.network.client: true
     info:
-      path: Config/MEMbase-Info.plist
+      path: Config/MemBase-Info.plist
       properties:
         CFBundleDisplayName: $(MEM_APP_NAME)
         LSApplicationCategoryType: public.app-category.productivity
