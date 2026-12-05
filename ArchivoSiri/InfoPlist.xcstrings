@@ -1,0 +1,22 @@
+{
+  "sourceLanguage": "es",
+  "strings": {
+    "NSLocalNetworkUsageDescription": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para buscar en tu servidor RAG de la red local."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To search your RAG server on the local network."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

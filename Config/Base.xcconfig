@@ -1,0 +1,6 @@
+// Ajustes comunes / Shared settings. Tu equipo de firma y tu servidor van en Config/Local.xcconfig (no se sube a git).
+MCP_BUNDLE_ID = com.example.mcp
+ARCHIVO_BUNDLE_ID = com.example.archivosiri
+// Servidor RAG por defecto / Default RAG server ("//" abre un comentario en .xcconfig: de ahí el $()).
+RAG_SERVER = http:/$()/localhost:8765
+#include? "Local.xcconfig"

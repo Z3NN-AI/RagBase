@@ -1,0 +1,26 @@
+{
+  "sourceLanguage": "es",
+  "strings": {
+    "Consulta ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask ${applicationName}"
+          }
+        }
+      }
+    },
+    "Pregunta a ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Query ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

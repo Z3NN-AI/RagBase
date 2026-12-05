@@ -1,0 +1,159 @@
+{
+  "sourceLanguage": "es",
+  "strings": {
+    "%@": {
+      "shouldTranslate": false
+    },
+    "Busca en la agent memory: fichas de finanzas y lo que guarden los agentes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searches the agent memory: knowledge cards and whatever your agents saved."
+          }
+        }
+      }
+    },
+    "Buscar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "Concepto, autor o libro (ej. margen de seguridad)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concept, author or book (e.g. margin of safety)"
+          }
+        }
+      }
+    },
+    "Concepto, autor, libro o pregunta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concept, author, book or question"
+          }
+        }
+      }
+    },
+    "Consultar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask"
+          }
+        }
+      }
+    },
+    "Consultar ${consulta}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask ${consulta}"
+          }
+        }
+      }
+    },
+    "Consultar la memoria de Mcp": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask Mcp's memory"
+          }
+        }
+      }
+    },
+    "De la memoria de Mcp, ficha «%@»: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From Mcp's memory, card “%1$@”: %2$@"
+          }
+        }
+      }
+    },
+    "Ficha de Mcp": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mcp card"
+          }
+        }
+      }
+    },
+    "La memoria de agentes (agentmemory) no responde en este Mac. Hay que arrancarla.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The agent memory (agentmemory) is not responding on this Mac. It needs to be started."
+          }
+        }
+      }
+    },
+    "Mcp — memoria de agentes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mcp — agent memory"
+          }
+        }
+      }
+    },
+    "No tengo nada sobre «%@» en la memoria de Mcp.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I have nothing about “%@” in Mcp's memory."
+          }
+        }
+      }
+    },
+    "Sin resultados.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No results."
+          }
+        }
+      }
+    },
+    "También hay fichas de: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are also cards on: %@."
+          }
+        }
+      }
+    },
+    "agentmemory no responde en %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agentmemory is not responding at %@."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

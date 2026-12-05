@@ -1,0 +1,9 @@
+# Personal / local
+Config/Local.xcconfig
+NOTAS_SESION.md
+datos/
+*.tiff
+# Build
+build/
+*.xcodeproj/
+.DS_Store

@@ -1,0 +1,7 @@
+// Copia este archivo como Local.xcconfig / Copy this file to Local.xcconfig
+// Team ID: Xcode → Ajustes → Cuentas / Settings → Accounts
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+MCP_BUNDLE_ID = com.yourname.mcp
+ARCHIVO_BUNDLE_ID = com.yourname.archivosiri
+// Dirección de tu servidor RAG / Your RAG server address
+RAG_SERVER = http:/$()/localhost:8765
