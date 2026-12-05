@@ -35,7 +35,7 @@ Es lo mismo que se descubrió haciendo [siri-portfolio](https://github.com/Z3NN-
 
 ### La API que necesita tu servidor RAG
 
-Vale cualquier servidor HTTP que tenga estas rutas (la dirección va en `Config/Local.xcconfig` y se puede cambiar en la app):
+El servidor compañero **[buscador-rag-local](https://github.com/Z3NN-AI/buscador-rag-local)** (100 % local, Apple Silicon: multimodal, híbrido BM25 + vectores, reranker, CAG y KAG en un solo SQLite) las tiene. También vale cualquier otro servidor HTTP que tenga estas rutas (la dirección va en `Config/Local.xcconfig` y se puede cambiar en la app):
 
 | Ruta | Para qué | Devuelve |
 |---|---|---|

@@ -35,7 +35,7 @@ The same approach was found while building [siri-portfolio](https://github.com/Z
 
 ### The API your RAG server needs
 
-Any HTTP server that implements these endpoints works (the server address is set in `Config/Local.xcconfig` and can be changed in the app):
+The companion server **[buscador-rag-local](https://github.com/Z3NN-AI/buscador-rag-local)** (100 % local, Apple Silicon: multimodal, hybrid BM25 + vectors, reranker, CAG and KAG in one SQLite file) implements them. Any other HTTP server that implements these endpoints works too (the server address is set in `Config/Local.xcconfig` and can be changed in the app):
 
 | Endpoint | Used for | Returns |
 |---|---|---|
