@@ -77,7 +77,15 @@ open SiriRAGMCP.xcodeproj                                # build Mcp and archivo
 
 Copy both apps to `/Applications` so Siri finds them. The first time archivoSiri talks to a server on your network, macOS asks for **Local Network** permission: allow it.
 
-Languages: Spanish and English. After adding UI text, build and run `python3 scripts/traducciones.py` to regenerate the String Catalogs (it lists any missing translation). Icons: `python3 scripts/hacer_iconos.py` crops `icono_MCP.tiff` / `icono_RAG.tiff`.
+Icons: `python3 scripts/hacer_iconos.py` crops `icono_MCP.tiff` / `icono_RAG.tiff`.
+
+## Languages
+
+Spanish and English included. Both apps have a **Language** picker at the bottom of the window (*System default* or any language the app ships); press *Reopen to apply*.
+
+**Add your language** (Polish, German…): open the project in Xcode, select `Mcp/Localizable.xcstrings` (and `AppShortcuts.xcstrings`, plus `ArchivoSiri/Localizable.xcstrings`, `AppShortcuts.xcstrings` and `InfoPlist.xcstrings`), press **+** at the bottom of the language list, choose the language and translate. It appears in the picker automatically. Translate every string: a missing one falls back to Spanish.
+
+If you add UI text: build both apps, add the English text to `EN` in `scripts/traducciones.py` and run `python3 scripts/traducciones.py`. It updates the catalogs, **keeps the other languages** and shows how much each one has translated.
 
 ## Limitations
 

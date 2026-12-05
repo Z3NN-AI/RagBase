@@ -1,7 +1,8 @@
-"""Genera los String Catalogs (.xcstrings) en inglés a partir de las claves que extrae Xcode al compilar.
+"""Actualiza los String Catalogs (.xcstrings) con las claves que extrae Xcode al compilar y el inglés de EN.
 
 Uso: compila las dos apps (xcodebuild ... -derivedDataPath build) y luego: python3 scripts/traducciones.py
-Si aparece una clave sin traducir, el script la lista y termina con error: añádela a EN.
+- Si aparece una clave sin inglés, el script la lista y termina con error: añádela a EN.
+- Los demás idiomas (polaco, alemán… añadidos con Xcode) se conservan; al final dice cuánto tiene traducido cada uno.
 """
 import glob, json, sys
 from pathlib import Path
@@ -26,6 +27,10 @@ EN = {
     "agentmemory no responde en %@.": "agentmemory is not responding at %@.",
     # archivoSiri
     "Ajustes": "Settings",
+    # selector de idioma (las dos apps)
+    "Idioma": "Language",
+    "El del sistema": "System default",
+    "Reabrir para aplicar": "Reopen to apply",
     "Alto": "High",
     "Automático": "Auto",
     "BM25": "BM25",
@@ -89,14 +94,26 @@ INFOPLIST = {"NSLocalNetworkUsageDescription": ("Para buscar en tu servidor RAG 
 NO_TRADUCIR = {"%@"}
 
 
-def catalogo(claves, tabla):
+def catalogo(ruta, claves, tabla):
+    """Mezcla con el catálogo que ya hay: conserva los otros idiomas y quita las claves que el código ya no usa."""
+    viejo = json.loads(ruta.read_text()).get("strings", {}) if ruta.exists() else {}
     strings = {}
     for k in sorted(claves):
         if k in NO_TRADUCIR:
             strings[k] = {"shouldTranslate": False}
-        else:
-            strings[k] = {"localizations": {"en": {"stringUnit": {"state": "translated", "value": tabla[k]}}}}
+            continue
+        entrada = viejo.get(k, {})
+        entrada.pop("shouldTranslate", None)
+        entrada.setdefault("localizations", {})["en"] = {"stringUnit": {"state": "translated", "value": tabla[k]}}
+        strings[k] = entrada
     return {"sourceLanguage": "es", "strings": strings, "version": "1.0"}
+
+
+def cobertura(cat):
+    """{idioma: (traducidas, total)} sin contar el español (es el idioma de origen)."""
+    claves = [e for e in cat["strings"].values() if e.get("shouldTranslate", True)]
+    idiomas = {l for e in claves for l in e.get("localizations", {})} - {"es"}
+    return {l: (sum(l in e.get("localizations", {}) for e in claves), len(claves)) for l in sorted(idiomas)}
 
 
 def main():
@@ -112,16 +129,22 @@ def main():
         sys.exit("Faltan traducciones:\n" + "\n".join(faltan))
     for target, carpeta in (("Mcp", "Mcp"), ("archivoSiri", "ArchivoSiri")):
         loc = claves.get((target, "Localizable"), set())
-        (RAIZ / carpeta / "Localizable.xcstrings").write_text(json.dumps(catalogo(loc, EN), ensure_ascii=False, indent=2))
+        ruta = RAIZ / carpeta / "Localizable.xcstrings"
+        cat = catalogo(ruta, loc, EN)
+        ruta.write_text(json.dumps(cat, ensure_ascii=False, indent=2))
         frases = claves.get((target, "AppShortcuts"), set()) | set(FRASES)
-        (RAIZ / carpeta / "AppShortcuts.xcstrings").write_text(json.dumps(catalogo(frases, FRASES), ensure_ascii=False, indent=2))
-        info = {k: {"localizations": {"es": {"stringUnit": {"state": "translated", "value": es}},
-                                      "en": {"stringUnit": {"state": "translated", "value": en}}}}
-                for k, (es, en) in INFOPLIST.items()} if target == "archivoSiri" else {}
-        if info:
-            (RAIZ / carpeta / "InfoPlist.xcstrings").write_text(
-                json.dumps({"sourceLanguage": "es", "strings": info, "version": "1.0"}, ensure_ascii=False, indent=2))
-        print(f"{target}: {len(loc)} textos, {len(frases)} frases de Siri")
+        ruta = RAIZ / carpeta / "AppShortcuts.xcstrings"
+        ruta.write_text(json.dumps(catalogo(ruta, frases, FRASES), ensure_ascii=False, indent=2))
+        if target == "archivoSiri":
+            ruta = RAIZ / carpeta / "InfoPlist.xcstrings"
+            viejo = json.loads(ruta.read_text())["strings"] if ruta.exists() else {}
+            for k, (es, en) in INFOPLIST.items():
+                locs = viejo.setdefault(k, {}).setdefault("localizations", {})
+                locs["es"] = {"stringUnit": {"state": "translated", "value": es}}
+                locs["en"] = {"stringUnit": {"state": "translated", "value": en}}
+            ruta.write_text(json.dumps({"sourceLanguage": "es", "strings": viejo, "version": "1.0"}, ensure_ascii=False, indent=2))
+        idiomas = ", ".join(f"{l} {n}/{t}" for l, (n, t) in cobertura(cat).items())
+        print(f"{target}: {len(loc)} textos, {len(frases)} frases de Siri · traducido: {idiomas}")
 
 
 if __name__ == "__main__":

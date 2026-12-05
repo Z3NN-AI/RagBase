@@ -84,12 +84,32 @@
         }
       }
     },
+    "El del sistema": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System default"
+          }
+        }
+      }
+    },
     "Ficha de Mcp": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Mcp card"
+          }
+        }
+      }
+    },
+    "Idioma": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
           }
         }
       }
@@ -120,6 +140,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "I have nothing about “%@” in Mcp's memory."
+          }
+        }
+      }
+    },
+    "Reabrir para aplicar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reopen to apply"
           }
         }
       }

@@ -18,6 +18,7 @@ struct ArchivoSiriApp: App {
                 HStack {
                     Text("Servidor RAG:").foregroundStyle(.secondary)
                     TextField(Archivo.servidorPorDefecto, text: $servidor).textFieldStyle(.roundedBorder)
+                    IdiomaPicker().padding(.leading)
                 }.padding([.horizontal, .bottom])
             }
         }

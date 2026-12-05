@@ -77,7 +77,15 @@ open SiriRAGMCP.xcodeproj                                # compila Mcp y archivo
 
 Copia las dos apps a `/Applications` para que Siri las encuentre. La primera vez que archivoSiri hable con un servidor de tu red, macOS pide permiso de **Red local**: acéptalo.
 
-Idiomas: español e inglés. Si añades textos, compila y ejecuta `python3 scripts/traducciones.py` para regenerar los String Catalogs (te dice qué traducciones faltan). Iconos: `python3 scripts/hacer_iconos.py` recorta `icono_MCP.tiff` / `icono_RAG.tiff`.
+Iconos: `python3 scripts/hacer_iconos.py` recorta `icono_MCP.tiff` / `icono_RAG.tiff`.
+
+## Idiomas
+
+Incluye español e inglés. Las dos apps tienen un selector de **Idioma** abajo en la ventana (*El del sistema* o cualquier idioma que traiga la app); pulsa *Reabrir para aplicar*.
+
+**Añadir tu idioma** (polaco, alemán…): abre el proyecto en Xcode, selecciona `Mcp/Localizable.xcstrings` (y `AppShortcuts.xcstrings`, además de `ArchivoSiri/Localizable.xcstrings`, `AppShortcuts.xcstrings` e `InfoPlist.xcstrings`), pulsa **+** abajo en la lista de idiomas, elige el idioma y traduce. Aparece solo en el selector. Tradúcelo todo: lo que falte sale en español.
+
+Si añades textos a la interfaz: compila las dos apps, añade el inglés a `EN` en `scripts/traducciones.py` y ejecuta `python3 scripts/traducciones.py`. Actualiza los catálogos, **conserva los demás idiomas** y dice cuánto lleva traducido cada uno.
 
 ## Limitaciones
 

@@ -194,6 +194,16 @@
         }
       }
     },
+    "El del sistema": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System default"
+          }
+        }
+      }
+    },
     "El servidor RAG no responde (%@).": {
       "localizations": {
         "en": {
@@ -290,6 +300,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hybrid"
+          }
+        }
+      }
+    },
+    "Idioma": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
           }
         }
       }
@@ -500,6 +520,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reasoning (%lld chars)"
+          }
+        }
+      }
+    },
+    "Reabrir para aplicar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reopen to apply"
           }
         }
       }
