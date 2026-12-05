@@ -18,7 +18,7 @@ def recorte(img):
     return rgb.crop((cx - lado // 2, cy - lado // 2, cx + lado // 2, cy + lado // 2))
 
 
-for origen, destino in (("icono_MCP.tiff", "Mcp"), ("icono_RAG.tiff", "ArchivoSiri")):
+for origen, destino in (("icono_MCP.tiff", "MEMbase"), ("icono_RAG.tiff", "RAGbase")):
     cuadro = recorte(Image.open(RAIZ / origen))
     carpeta = RAIZ / destino / "Assets.xcassets" / "AppIcon.appiconset"
     carpeta.mkdir(parents=True, exist_ok=True)

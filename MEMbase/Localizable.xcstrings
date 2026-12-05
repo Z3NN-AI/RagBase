@@ -4,12 +4,42 @@
     "%@": {
       "shouldTranslate": false
     },
+    "%@ — memoria de agentes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ — agent memory"
+          }
+        }
+      }
+    },
+    "Bienvenido a %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome to %@"
+          }
+        }
+      }
+    },
     "Busca en la agent memory: fichas de finanzas y lo que guarden los agentes.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Searches the agent memory: knowledge cards and whatever your agents saved."
+          }
+        }
+      }
+    },
+    "Busca en la memoria que comparten tus agentes (agentmemory): fichas, notas y lo que hayan guardado. Primero busca el nombre exacto de la ficha y, si no hay nada, te dice que no lo tiene.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searches the memory your agents share (agentmemory): cards, notes and whatever they saved. It first looks for the exact card name and, if nothing matches, tells you it doesn't have it."
           }
         }
       }
@@ -64,22 +94,42 @@
         }
       }
     },
-    "Consultar la memoria de Mcp": {
+    "Consultar la memoria de agentes": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ask Mcp's memory"
+            "value": "Ask the agent memory"
           }
         }
       }
     },
-    "De la memoria de Mcp, ficha «%@»: %@": {
+    "Cómo pedírselo a Siri": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "From Mcp's memory, card “%1$@”: %2$@"
+            "value": "How to ask Siri"
+          }
+        }
+      }
+    },
+    "Cómo usar con Siri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to use with Siri"
+          }
+        }
+      }
+    },
+    "De la memoria de agentes, ficha «%@»: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From the agent memory, card “%1$@”: %2$@"
           }
         }
       }
@@ -94,12 +144,22 @@
         }
       }
     },
-    "Ficha de Mcp": {
+    "Empezar": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mcp card"
+            "value": "Start"
+          }
+        }
+      }
+    },
+    "Ficha de memoria": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory card"
           }
         }
       }
@@ -124,22 +184,22 @@
         }
       }
     },
-    "Mcp — memoria de agentes": {
+    "No tengo nada sobre «%@» en la memoria de agentes.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mcp — agent memory"
+            "value": "I have nothing about “%@” in the agent memory."
           }
         }
       }
     },
-    "No tengo nada sobre «%@» en la memoria de Mcp.": {
+    "Para cambiarla, vuelve a ejecutar scripts/configurar.sh: te pregunta el nombre, compila e instala. Antes, pruébala dictando en Notas: si la escribe bien a la primera, Siri también la entenderá.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "I have nothing about “%@” in Mcp's memory."
+            "value": "To change it, run scripts/configurar.sh again: it asks for the name, builds and installs. Test it first by dictating in Notes: if it comes out right the first time, Siri will understand it too."
           }
         }
       }
@@ -164,6 +224,26 @@
         }
       }
     },
+    "Siri busca dentro de la app, lee lo que encuentra y te responde con ello.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri searches inside the app, reads what it finds and answers you with it."
+          }
+        }
+      }
+    },
+    "Siri reconoce la app por su nombre: «%@». Cada idioma suena distinto y no hay una palabra que se pronuncie igual en todos, así que cada persona elige la suya.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri finds the app by its name: “%@”. Every language sounds different and no word is pronounced the same in all of them, so each person picks their own."
+          }
+        }
+      }
+    },
     "También hay fichas de: %@.": {
       "localizations": {
         "en": {
@@ -174,12 +254,32 @@
         }
       }
     },
+    "Tu palabra para Siri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your word for Siri"
+          }
+        }
+      }
+    },
     "agentmemory no responde en %@.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "agentmemory is not responding at %@."
+          }
+        }
+      }
+    },
+    "«Oye Siri, busca EBITDA en %@»": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Hey Siri, search EBITDA in %@”"
           }
         }
       }

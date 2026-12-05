@@ -9,24 +9,37 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 EN = {
-    # Mcp
+    # MEMbase
     "Busca en la agent memory: fichas de finanzas y lo que guarden los agentes.": "Searches the agent memory: knowledge cards and whatever your agents saved.",
     "Buscar": "Search",
     "Concepto, autor o libro (ej. margen de seguridad)": "Concept, author or book (e.g. margin of safety)",
     "Concepto, autor, libro o pregunta": "Concept, author, book or question",
     "Consultar": "Ask",
     "Consultar ${consulta}": "Ask ${consulta}",
-    "Consultar la memoria de Mcp": "Ask Mcp's memory",
-    "De la memoria de Mcp, ficha «%@»: %@": "From Mcp's memory, card “%1$@”: %2$@",
-    "Ficha de Mcp": "Mcp card",
+    "Consultar la memoria de agentes": "Ask the agent memory",
+    "De la memoria de agentes, ficha «%@»: %@": "From the agent memory, card “%1$@”: %2$@",
+    "Ficha de memoria": "Memory card",
     "La memoria de agentes (agentmemory) no responde en este Mac. Hay que arrancarla.": "The agent memory (agentmemory) is not responding on this Mac. It needs to be started.",
-    "Mcp — memoria de agentes": "Mcp — agent memory",
-    "No tengo nada sobre «%@» en la memoria de Mcp.": "I have nothing about “%@” in Mcp's memory.",
+    "%@ — memoria de agentes": "%@ — agent memory",
+    "No tengo nada sobre «%@» en la memoria de agentes.": "I have nothing about “%@” in the agent memory.",
     "Sin resultados.": "No results.",
     "También hay fichas de: %@.": "There are also cards on: %@.",
     "agentmemory no responde en %@.": "agentmemory is not responding at %@.",
-    # archivoSiri
+    # RAGbase
     "Ajustes": "Settings",
+    # bienvenida (las dos apps)
+    "Bienvenido a %@": "Welcome to %@",
+    "Busca en la memoria que comparten tus agentes (agentmemory): fichas, notas y lo que hayan guardado. Primero busca el nombre exacto de la ficha y, si no hay nada, te dice que no lo tiene.": "Searches the memory your agents share (agentmemory): cards, notes and whatever they saved. It first looks for the exact card name and, if nothing matches, tells you it doesn't have it.",
+    "Busca en tu servidor RAG (tus libros, notas, PDF…). Con Siri, la app recupera los trozos y Siri redacta la respuesta. En la pestaña Preguntar eliges tú el modelo, servido por oMLX o Nativ, y el método: RAG, reranker, CAG o KAG.": "Searches your RAG server (your books, notes, PDFs…). With Siri, the app retrieves the passages and Siri writes the answer. In the Ask tab you choose the model, served by oMLX or Nativ, and the method: RAG, reranker, CAG or KAG.",
+    "Cómo pedírselo a Siri": "How to ask Siri",
+    "Cómo usar con Siri": "How to use with Siri",
+    "Empezar": "Start",
+    "Para cambiarla, vuelve a ejecutar scripts/configurar.sh: te pregunta el nombre, compila e instala. Antes, pruébala dictando en Notas: si la escribe bien a la primera, Siri también la entenderá.": "To change it, run scripts/configurar.sh again: it asks for the name, builds and installs. Test it first by dictating in Notes: if it comes out right the first time, Siri will understand it too.",
+    "Siri busca dentro de la app, lee lo que encuentra y te responde con ello.": "Siri searches inside the app, reads what it finds and answers you with it.",
+    "Siri reconoce la app por su nombre: «%@». Cada idioma suena distinto y no hay una palabra que se pronuncie igual en todos, así que cada persona elige la suya.": "Siri finds the app by its name: “%@”. Every language sounds different and no word is pronounced the same in all of them, so each person picks their own.",
+    "Tu palabra para Siri": "Your word for Siri",
+    "«Oye Siri, busca EBITDA en %@»": "“Hey Siri, search EBITDA in %@”",
+    "«Oye Siri, busca flujo de caja libre en %@»": "“Hey Siri, search free cash flow in %@”",
     # selector de idioma (las dos apps)
     "Idioma": "Language",
     "El del sistema": "System default",
@@ -84,7 +97,7 @@ EN = {
     "Sin ninguna marcada = todas.": "None selected = all.",
     "Tipo": "Type",
     "Vectores": "Vectors",
-    "archivoSiri — RAG": "archivoSiri — RAG",
+    "%@ — RAG": "%@ — RAG",
     "oMLX": "oMLX",
     "solo palabras": "keywords only",
 }
@@ -127,7 +140,7 @@ def main():
     faltan = sorted({k for (_, t), ks in claves.items() if t == "Localizable" for k in ks if k not in EN and k not in NO_TRADUCIR})
     if faltan:
         sys.exit("Faltan traducciones:\n" + "\n".join(faltan))
-    for target, carpeta in (("Mcp", "Mcp"), ("archivoSiri", "ArchivoSiri")):
+    for target, carpeta in (("MEMbase", "MEMbase"), ("RAGbase", "RAGbase")):
         loc = claves.get((target, "Localizable"), set())
         ruta = RAIZ / carpeta / "Localizable.xcstrings"
         cat = catalogo(ruta, loc, EN)
@@ -135,7 +148,7 @@ def main():
         frases = claves.get((target, "AppShortcuts"), set()) | set(FRASES)
         ruta = RAIZ / carpeta / "AppShortcuts.xcstrings"
         ruta.write_text(json.dumps(catalogo(ruta, frases, FRASES), ensure_ascii=False, indent=2))
-        if target == "archivoSiri":
+        if target == "RAGbase":
             ruta = RAIZ / carpeta / "InfoPlist.xcstrings"
             viejo = json.loads(ruta.read_text())["strings"] if ruta.exists() else {}
             for k, (es, en) in INFOPLIST.items():

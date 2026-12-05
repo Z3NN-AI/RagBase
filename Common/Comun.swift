@@ -51,6 +51,12 @@ enum Texto {
     }
 }
 
+/// El nombre que tiene esta app (y con el que Siri la reconoce): cada uno elige el suyo en Config/Local.xcconfig.
+enum NombreApp {
+    static let actual = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
+        ?? Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String ?? ""
+}
+
 /// Hace una petición HTTP y decodifica el JSON.
 enum Red {
     static func json<T: Decodable>(_ url: URL, body: [String: Any]? = nil, timeout: TimeInterval = 15) async throws -> T {

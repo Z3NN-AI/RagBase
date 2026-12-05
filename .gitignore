@@ -1,5 +1,6 @@
 # Personal / local
 Config/Local.xcconfig
+Config/Local.xcconfig.bak
 NOTAS_SESION.md
 datos/
 *.tiff

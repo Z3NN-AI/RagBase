@@ -67,12 +67,12 @@ enum Memoria {
             vistos.insert(m.id); elegidas.append(m)
         }
         guard let primera = elegidas.first else {
-            return Respuesta(aviso: String(localized: "Sin resultados."), paraSiri: String(localized: "No tengo nada sobre «\(q)» en la memoria de Mcp."))
+            return Respuesta(aviso: String(localized: "Sin resultados."), paraSiri: String(localized: "No tengo nada sobre «\(q)» en la memoria de agentes."))
         }
         let resultados = elegidas.map {
             Resultado(id: $0.id, titulo: $0.nombre, fuente: "agentmemory · \($0.tipo)", texto: Texto.limpio($0.cuerpo))
         }
-        var siri = String(localized: "De la memoria de Mcp, ficha «\(primera.nombre)»: \(Texto.corta(Texto.limpio(primera.cuerpo), 1100))")
+        var siri = String(localized: "De la memoria de agentes, ficha «\(primera.nombre)»: \(Texto.corta(Texto.limpio(primera.cuerpo), 1100))")
         if elegidas.count > 1 {
             let otras = elegidas.dropFirst().map(\.nombre).joined(separator: ", ")
             siri += " " + String(localized: "También hay fichas de: \(otras).")

@@ -19,7 +19,7 @@ struct BuscarEnMcpIntent: ShowInAppSearchResultsIntent {
 }
 
 struct ConsultarMcpIntent: AppIntent {
-    static let title: LocalizedStringResource = "Consultar la memoria de Mcp"
+    static let title: LocalizedStringResource = "Consultar la memoria de agentes"
     static let description = IntentDescription("Busca en la agent memory: fichas de finanzas y lo que guarden los agentes.")
     @Parameter(title: "Concepto, autor, libro o pregunta") var consulta: String
     static var parameterSummary: some ParameterSummary { Summary("Consultar \(\.$consulta)") }
@@ -43,7 +43,7 @@ struct McpShortcuts: AppShortcutsProvider {
 // MARK: - Fichas en Spotlight
 
 struct FichaMcp: IndexedEntity {
-    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Ficha de Mcp")
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Ficha de memoria")
     static let defaultQuery = FichaMcpQuery()
     var id: String
     var title: String
@@ -52,7 +52,7 @@ struct FichaMcp: IndexedEntity {
     var attributeSet: CSSearchableItemAttributeSet {
         let a = CSSearchableItemAttributeSet()
         a.title = title; a.displayName = title; a.contentDescription = detail; a.textContent = detail
-        a.keywords = [title, "Mcp", "memoria", "finanzas"]
+        a.keywords = [title, NombreApp.actual, "memoria"]
         return a
     }
 }
