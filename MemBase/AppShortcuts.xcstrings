@@ -11,6 +11,16 @@
         }
       }
     },
+    "Ficha completa en ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full card in ${applicationName}"
+          }
+        }
+      }
+    },
     "Pregunta a ${applicationName}": {
       "localizations": {
         "en": {

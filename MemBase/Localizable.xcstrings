@@ -124,16 +124,6 @@
         }
       }
     },
-    "De la memoria de agentes, ficha «%@»: %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "From the agent memory, card “%1$@”: %2$@"
-          }
-        }
-      }
-    },
     "El del sistema": {
       "localizations": {
         "en": {
@@ -154,6 +144,36 @@
         }
       }
     },
+    "Ficha completa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full card"
+          }
+        }
+      }
+    },
+    "Ficha completa de ${consulta}": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full card for ${consulta}"
+          }
+        }
+      }
+    },
+    "Ficha completa de la memoria de agentes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full card from the agent memory"
+          }
+        }
+      }
+    },
     "Ficha de memoria": {
       "localizations": {
         "en": {
@@ -170,6 +190,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Language"
+          }
+        }
+      }
+    },
+    "La ficha entera, con fórmulas y ejemplos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The whole card, with formulas and examples."
           }
         }
       }
@@ -200,6 +230,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "To change it, run scripts/configurar.sh again: it asks for the name, builds and installs. Test it first by dictating in Notes: if it comes out right the first time, Siri will understand it too."
+          }
+        }
+      }
+    },
+    "Para la ficha completa, di: «busca ficha completa de %@ en %@».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For the full card, say: “search full card of %1$@ in %2$@”."
           }
         }
       }

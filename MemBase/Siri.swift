@@ -31,12 +31,28 @@ struct ConsultarMcpIntent: AppIntent {
     }
 }
 
+struct FichaCompletaMcpIntent: AppIntent {
+    static let title: LocalizedStringResource = "Ficha completa de la memoria de agentes"
+    static let description = IntentDescription("La ficha entera, con fórmulas y ejemplos.")
+    @Parameter(title: "Concepto, autor, libro o pregunta") var consulta: String
+    static var parameterSummary: some ParameterSummary { Summary("Ficha completa de \(\.$consulta)") }
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ProvidesDialog & ReturnsValue<String> {
+        let r = await Memoria.buscar(consulta, completa: true)
+        return .result(value: r.paraSiri, dialog: "\(r.paraSiri)")
+    }
+}
+
 struct McpShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: ConsultarMcpIntent(), phrases: [
             "Consulta \(.applicationName)",
             "Pregunta a \(.applicationName)",
         ], shortTitle: "Consultar", systemImageName: "brain")
+        AppShortcut(intent: FichaCompletaMcpIntent(), phrases: [
+            "Ficha completa en \(.applicationName)",
+        ], shortTitle: "Ficha completa", systemImageName: "doc.text")
     }
 }
 

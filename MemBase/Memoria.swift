@@ -26,6 +26,47 @@ enum Memoria {
         }
         /// "Margen de seguridad (margin of safety)" -> "margen de seguridad"
         var base: String { (nombre.components(separatedBy: " (").first ?? nombre).lowercased() }
+        /// Cómo pedirla de palabra: la sigla si la hay ("Coste medio ponderado del capital (WACC)" -> "WACC").
+        var corto: String {
+            if let a = nombre.range(of: " ("), nombre.hasSuffix(")") {
+                let sigla = nombre[a.upperBound..<nombre.index(before: nombre.endIndex)]
+                if sigla.count <= 6, sigla == sigla.uppercased() { return String(sigla) }
+            }
+            return nombre.components(separatedBy: " (").first ?? nombre
+        }
+        /// La idea, sin fórmulas ni ejemplos: la definición y la primera frase de «Qué indica» (o «Cómo se usa», «Qué hizo»).
+        var resumen: String {
+            let partes = cuerpo.components(separatedBy: "\n\n").map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+            let definicion = Texto.limpio(partes.first ?? cuerpo)
+            for seccion in ["**Qué indica:**", "**Cómo se usa:**", "**Qué hizo:**"] {
+                guard let p = partes.first(where: { $0.hasPrefix(seccion) }) else { continue }
+                let frase = Texto.limpio(Memoria.primeraFrase(String(p.dropFirst(seccion.count))))
+                let r = definicion + " " + frase.prefix(1).uppercased() + frase.dropFirst()
+                if r.count <= 500 { return r }  // si no cabe entera, mejor sin ella que cortada
+                break
+            }
+            // Definición muy larga: las frases enteras que quepan.
+            var r = "", resto = Substring(definicion)
+            while !resto.isEmpty {
+                let f = Memoria.primeraFrase(String(resto))
+                if r.count + f.count + 1 > 500 { break }
+                r += (r.isEmpty ? "" : " ") + f
+                resto = resto.dropFirst(f.count).drop(while: \.isWhitespace)
+            }
+            return r.isEmpty ? Texto.corta(definicion, 500) : r
+        }
+    }
+
+    /// Palabras con las que se pide la ficha entera en vez del resumen.
+    static let pideCompleta: Set<String> = Set("""
+    completa completo entera entero detalle detalles detallada detallado fórmula formula fórmulas formulas calcula
+    calcular cálculo ejemplo ejemplos full complete detail detailed example examples calculate
+    """.split(whereSeparator: \.isWhitespace).map(String.init))
+
+    static func primeraFrase(_ s: String) -> String {
+        let t = s.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let r = t.range(of: "[.!?](?=\\s+[\\p{Lu}¿¡«]|$)", options: .regularExpression) else { return t }
+        return String(t[..<r.upperBound])
     }
 
     private struct Lista: Decodable { let memories: [Mem] }
@@ -38,7 +79,8 @@ enum Memoria {
 
     /// 1) fichas cuyo nombre aparece tal cual en la pregunta (el más largo primero: "margen ebitda" antes que "ebitda");
     /// 2) el buscador de agentmemory con la pregunta sin palabras vacías, subiendo las que tienen las palabras en el nombre.
-    static func buscar(_ q: String, n: Int = 3) async -> Respuesta {
+    /// Para Siri, el resumen; la ficha entera si `completa` o si la pregunta lo pide («fórmula», «ejemplo», «completa»…).
+    static func buscar(_ q: String, n: Int = 3, completa: Bool = false) async -> Respuesta {
         let lista: [Mem]
         do { lista = try await todas() } catch {
             return Respuesta(aviso: String(localized: "agentmemory no responde en \(api.absoluteString)."),
@@ -47,7 +89,11 @@ enum Memoria {
         let porId = Dictionary(lista.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         let exactas = lista.filter { Texto.contiene(q, $0.base) }.sorted { $0.base.count > $1.base.count }
 
-        let palabras = Texto.palabras(q)
+        // «fórmula» pide la ficha entera… salvo que sea parte del nombre buscado («Fórmula mágica»).
+        let delNombre = Set(exactas.first.map { Texto.palabras($0.base) } ?? [])
+        let pide = { (w: String) in pideCompleta.contains(w) && !delNombre.contains(w) }
+        let completa = completa || q.lowercased().split { !($0.isLetter || $0.isNumber) }.contains { pide(String($0)) }
+        let palabras = Texto.palabras(q).filter { !pide($0) }
         var buscadas: [Mem] = []
         let consulta = palabras.isEmpty ? q : palabras.joined(separator: " ")
         if let hits: Hits = try? await Red.json(api.appending(path: "search"),
@@ -72,10 +118,19 @@ enum Memoria {
         let resultados = elegidas.map {
             Resultado(id: $0.id, titulo: $0.nombre, fuente: "agentmemory · \($0.tipo)", texto: Texto.limpio($0.cuerpo))
         }
-        var siri = String(localized: "De la memoria de agentes, ficha «\(primera.nombre)»: \(Texto.corta(Texto.limpio(primera.cuerpo), 1100))")
-        if elegidas.count > 1 {
-            let otras = elegidas.dropFirst().map(\.nombre).joined(separator: ", ")
-            siri += " " + String(localized: "También hay fichas de: \(otras).")
+        let entera = Texto.limpio(primera.cuerpo)
+        var siri: String
+        if completa {
+            siri = Texto.corta(entera, 1100)
+            if elegidas.count > 1 {
+                let otras = elegidas.dropFirst().map(\.nombre).joined(separator: ", ")
+                siri += " " + String(localized: "También hay fichas de: \(otras).")
+            }
+        } else {
+            siri = primera.resumen
+            if siri != entera {
+                siri += " " + String(localized: "Para la ficha completa, di: «busca ficha completa de \(primera.corto) en \(NombreApp.actual)».")
+            }
         }
         return Respuesta(resultados: resultados, paraSiri: siri)
     }

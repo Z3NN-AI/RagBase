@@ -70,6 +70,7 @@ Mixing unrelated topics in one index makes retrieval worse and makes the model m
 Reads [agentmemory](https://github.com/rohitg00/agentmemory)'s REST API (`GET /agentmemory/memories`, `POST /agentmemory/search` on `127.0.0.1:3111`), the same memory your agents use through MCP.
 
 - agentmemory's keyword search is tuned for English. MemBase compensates: it first matches the card name exactly (so a question about *P/E* finds *P/E*, not *performance*), then searches without stopwords (Spanish and English), and says *"I have nothing about that"* when nothing matches.
+- **Short answer first.** Siri gets the idea (the definition plus one sentence on what it means, ≤ 500 characters), no formulas or examples, and a hint on how to ask for more. Say *full*, *formula*, *example* or *detail* (in Spanish: *completa*, *fórmula*, *ejemplo*…) — *"search the WACC formula in MemBase"* — or use the *"Full card in MemBase"* shortcut to get the whole card. The app window always shows the whole card.
 - [`scripts/cargar_fichas.py`](scripts/cargar_fichas.py) is an example of loading your own verified cards from SQLite.
 
 > **⚠️ agentmemory gotcha:** if you start it with a launchd `.plist`, add a `WorkingDirectory` (e.g. `~/.agentmemory`). Without it the engine runs in `/`, can't write `./data`, and **keeps everything in RAM only** — every memory is lost at the next reboot, silently.

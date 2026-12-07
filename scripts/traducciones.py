@@ -17,7 +17,11 @@ EN = {
     "Consultar": "Ask",
     "Consultar ${consulta}": "Ask ${consulta}",
     "Consultar la memoria de agentes": "Ask the agent memory",
-    "De la memoria de agentes, ficha «%@»: %@": "From the agent memory, card “%1$@”: %2$@",
+    "Ficha completa": "Full card",
+    "Ficha completa de ${consulta}": "Full card for ${consulta}",
+    "Ficha completa de la memoria de agentes": "Full card from the agent memory",
+    "La ficha entera, con fórmulas y ejemplos.": "The whole card, with formulas and examples.",
+    "Para la ficha completa, di: «busca ficha completa de %@ en %@».": "For the full card, say: “search full card of %1$@ in %2$@”.",
     "Ficha de memoria": "Memory card",
     "La memoria de agentes (agentmemory) no responde en este Mac. Hay que arrancarla.": "The agent memory (agentmemory) is not responding on this Mac. It needs to be started.",
     "%@ — memoria de agentes": "%@ — agent memory",
@@ -101,7 +105,10 @@ EN = {
     "oMLX": "oMLX",
     "solo palabras": "keywords only",
 }
-FRASES = {"Consulta ${applicationName}": "Ask ${applicationName}", "Pregunta a ${applicationName}": "Query ${applicationName}"}
+FRASES = {"Consulta ${applicationName}": "Ask ${applicationName}", "Pregunta a ${applicationName}": "Query ${applicationName}",
+          "Ficha completa en ${applicationName}": "Full card in ${applicationName}"}
+# Frases de una sola app (Xcode no extrae todas las frases, por eso van a mano)
+FRASES_DE = {"Ficha completa en ${applicationName}": "MemBase"}
 INFOPLIST = {"NSLocalNetworkUsageDescription": ("Para buscar en tu servidor RAG de la red local.",
                                                 "To search your RAG server on the local network.")}
 NO_TRADUCIR = {"%@"}
@@ -145,7 +152,7 @@ def main():
         ruta = RAIZ / carpeta / "Localizable.xcstrings"
         cat = catalogo(ruta, loc, EN)
         ruta.write_text(json.dumps(cat, ensure_ascii=False, indent=2))
-        frases = claves.get((target, "AppShortcuts"), set()) | set(FRASES)
+        frases = claves.get((target, "AppShortcuts"), set()) | {f for f in FRASES if FRASES_DE.get(f, target) == target}
         ruta = RAIZ / carpeta / "AppShortcuts.xcstrings"
         ruta.write_text(json.dumps(catalogo(ruta, frases, FRASES), ensure_ascii=False, indent=2))
         if target == "RagBase":

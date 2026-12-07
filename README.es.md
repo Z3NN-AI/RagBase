@@ -70,6 +70,7 @@ Mezclar temas que no tienen nada que ver en un mismo índice empeora la recupera
 Lee la API REST de [agentmemory](https://github.com/rohitg00/agentmemory) (`GET /agentmemory/memories`, `POST /agentmemory/search` en `127.0.0.1:3111`), la misma memoria que usan tus agentes por MCP.
 
 - El buscador por palabras de agentmemory está pensado para inglés. MemBase lo compensa: primero busca el nombre exacto de la ficha (así *«cómo se calcula el PER»* encuentra *PER* y no *performance*), luego busca sin palabras vacías (español e inglés), y dice *«no tengo nada sobre eso»* si nada encaja.
+- **Primero, la respuesta corta.** A Siri le llega la idea (la definición y una frase de qué indica, como mucho 500 caracteres), sin fórmulas ni ejemplos, y cómo pedir más. Di *completa*, *fórmula*, *ejemplo* o *detalle* (*«busca la fórmula del WACC en MemBase»*) o usa el atajo *«Ficha completa en MemBase»* para la ficha entera. La ventana de la app siempre muestra la ficha entera.
 - [`scripts/cargar_fichas.py`](scripts/cargar_fichas.py) es un ejemplo de cómo cargar tus propias fichas verificadas desde SQLite.
 
 > **⚠️ Ojo con agentmemory:** si lo arrancas con un `.plist` de launchd, ponle `WorkingDirectory` (p. ej. `~/.agentmemory`). Sin él, el motor trabaja en `/`, no puede escribir `./data` y **lo guarda todo solo en RAM**: en el siguiente reinicio se pierden todas las memorias, sin avisar.
